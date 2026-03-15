@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>المراقبة الحية</title> 
+  <link rel="stylesheet" href="style.css"> 
+ <style type="text/css" id="dcoder_stylesheet">/* التنسيقات الأساسية */
+:root {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --accent: #38bdf8;
+    --text: #f8fafc;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    direction: rtl;
+}
+
+/* الهيدر والقائمة الجانبية للهاتف */
+header {
+    background: var(--card-bg);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--accent);
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-list a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--accent);
+}
+
+/* استعلامات الهاتف */
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: var(--card-bg);
+        padding: 20px;
+        text-align: center;
+    }
+    .nav-list.active { display: flex; }
+}
+
+/* تنسيق الكروت */
+.container { padding: 20px; max-width: 800px; margin: auto; }
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}</style></head> 
+ <body> 
+  <header> 
+   <div class="logo">
+    Rain<span>Detector</span>
+   </div> 
+   <div class="hamburger" id="ham">
+    <i class="fas fa-bars">☰</i>
+   </div> 
+   <ul class="nav-list" id="menu"> 
+    <li><a href="index.html">المراقبة</a></li> 
+    <li><a href="about.html">عن الحساس</a></li> 
+    <li><a href="code.html">الكود البرمجي</a></li> 
+   </ul> 
+  </header> 
+  <div class="container"> 
+   <div class="card"> 
+    <h1>مراقبة مستوى المطر</h1> 
+    <div id="status">
+     الجو جاف حالياً
+    </div> <button onclick="simulate()" style="margin-top:20px; padding:10px;">محاكاة هطول المطر</button> 
+   </div> 
+  </div> 
+  <script src="script.js"></script> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>معلومات الحساس</title> 
+  <link rel="stylesheet" href="style.css"> 
+  <header> 
+   <div class="logo">
+    Rain<span>Detector</span>
+   </div> 
+   <div class="hamburger" id="ham">
+    <i class="fas fa-bars">☰</i>
+   </div> 
+   <ul class="nav-list" id="menu"> 
+    <li><a href="index.html">المراقبة</a></li> 
+    <li><a href="about.html">عن الحساس</a></li> 
+    <li><a href="code.html">الكود البرمجي</a></li> 
+   </ul> 
+  </header> 
+  <div class="container"> 
+   <div class="card"> 
+    <h2>شرح حساس المطر (FC-37)</h2> 
+    <p>يعمل الحساس عن طريق قياس المقاومة الكهربائية على اللوحة. عندما يسقط الماء، تنخفض المقاومة مما يرسل إشارة للأردوينو.</p> 
+    <h3>المكونات المطلوبة:</h3> 
+    <ul> 
+     <li>Arduino Uno R3</li> 
+     <li>Rain Sensor Module</li> 
+     <li>Jumper Wires (أسلاك توصيل)</li> 
+    </ul> 
+   </div> 
+  </div> 
+  <script src="script.js"></script> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>الكود البرمجي</title> 
+  <link rel="stylesheet" href="style.css"> 
+  <header> 
+   <div class="logo">
+    Rain<span>Detector</span>
+   </div> 
+   <div class="hamburger" id="ham">
+    <i class="fas fa-bars">☰</i>
+   </div> 
+   <ul class="nav-list" id="menu"> 
+    <li><a href="index.html">المراقبة</a></li> 
+    <li><a href="about.html">عن الحساس</a></li> 
+    <li><a href="code.html">الكود البرمجي</a></li> 
+   </ul> 
+  </header> 
+  <div class="container"> 
+   <div class="card"> 
+    <h2>كود Arduino C++</h2> 
+    <pre style="background:#000; padding:15px; text-align:left; direction:ltr;">void setup() {
+  pinMode(A0, INPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int r = analogRead(A0);
+  Serial.println(r);
+  delay(100);
+}
+            </pre> 
+   </div> 
+  </div> 
+  <script src="script.js"></script> 
+ 
+<script type="text/javascript" id="dcoder_script">// تفعيل قائمة الهامبرغر في كل الصفحات
+const ham = document.getElementById('ham');
+const menu = document.getElementById('menu');
+
+ham.onclick = () => {
+    menu.classList.toggle('active');
+}
+
+// دالة المحاكاة لصفحة المراقبة
+function simulate() {
+    const status = document.getElementById('status');
+    if(status) {
+        status.innerText = "⚠️ تحذير: تم كشف مطر!";
+        status.style.color = "#ef4444";
+    }
+}</script></body></html>
